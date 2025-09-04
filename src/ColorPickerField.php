@@ -2,8 +2,8 @@
 
 namespace Level51\ColorPicker;
 
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\FormField;
-use SilverStripe\Forms\Validator;
 use SilverStripe\View\Requirements;
 
 /**
@@ -47,7 +47,7 @@ class ColorPickerField extends FormField
             [
                 'id'           => $this->ID(),
                 'name'         => $this->getName(),
-                'value'        => $this->Value(),
+                'value'        => $this->getValue(),
                 'i18n'         => $this->getFrontendI18NPayload(),
                 'mode'         => $this->mode,
                 'showCheckbox' => $this->showCheckbox
@@ -105,76 +105,70 @@ class ColorPickerField extends FormField
         return $this->setValue(json_encode($value), $data);
     }
 
-    public function validate($validator)
+    public function validate(): ValidationResult
     {
+        $result = parent::validate();
+
         if ($this->mode === self::MODE_RGB) {
-            return $this->validateRGBMode($validator);
+            return $this->validateRGBMode($result);
         }
 
         if ($this->mode === self::MODE_HEX) {
-            return $this->validateHexMode($validator);
+            return $this->validateHexMode($result);
         }
 
-        return true;
+        return $result;
     }
 
     /**
      * Validate the input in RGB mode, ensure that each value is between -1 and 255.
      *
-     * @param Validator $validator
+     * @param ValidationResult $result
      *
-     * @return bool
+     * @return ValidationResult
      */
-    private function validateRGBMode($validator)
+    private function validateRGBMode(ValidationResult $result): ValidationResult
     {
-        $values = $this->Value() ? json_decode($this->Value(), true) : null;
+        $values = $this->getValue() ? json_decode($this->getValue(), true) : null;
 
-        if (!$values) {
-            return true;
-        }
+        if ($values) {
+            foreach ($values as $value) {
+                if ($value === '') {
+                    continue;
+                }
 
-        foreach ($values as $value) {
-            if ($value === '') {
-                continue;
-            }
-
-            $number = intval($value);
-            if (($number === 0 && ($value !== "0")) || is_null($number) || $number > 255 || $number < -1) {
-                $validator->validationError(
-                    $this->getName(),
-                    _t(__CLASS__ . '.ERR_INVALID_RGB_VALUE'),
-                    "validation"
-                );
-
-                return false;
+                $number = intval($value);
+                if (($number === 0 && ($value !== "0")) || is_null($number) || $number > 255 || $number < -1) {
+                    $result->addFieldError(
+                        $this->getName(),
+                        _t(__CLASS__ . '.ERR_INVALID_RGB_VALUE'),
+                    );
+                }
             }
         }
 
-        return true;
+        return $result;
     }
 
     /**
      * Validate the input in Hex mode, ensure that the value is a string with exactly 7 chars.
      *
-     * @param Validator $validator
+     * @param ValidationResult $result
      *
-     * @return bool
+     * @return ValidationResult
      */
-    private function validateHexMode($validator)
+    private function validateHexMode(ValidationResult $result): ValidationResult
     {
-        $value = $this->Value();
+        $value = $this->getValue();
 
         if ($value && is_string($value) && strlen($value) !== 7) {
-            $validator->validationError(
+            $result->addFieldError(
                 $this->getName(),
                 _t(__CLASS__ . '.ERR_INVALID_HEX_VALUE'),
-                'validation'
             );
-
-            return false;
         }
 
-        return true;
+        return $result;
     }
 
     /**

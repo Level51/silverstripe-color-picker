@@ -19,7 +19,7 @@
   "require": {
     "php": ">=7.1",
     "ext-json": "*",
-    "silverstripe/framework": "^4.0"
+    "silverstripe/framework": "^6"
   },
   "extra": {
     "installer-name": "silverstripe-color-picker",
