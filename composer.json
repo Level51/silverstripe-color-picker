@@ -1,12 +1,11 @@
 {
   "name": "level51/silverstripe-color-picker",
-  "version": "0.2.0",
-  "time": "2021-04-12",
-  "description": "Color picker module for SilverStripe 4 using verte",
+  "version": "2.0.0",
+  "time": "2025-09-18",
+  "description": "Color picker module for SilverStripe 6",
   "keywords": [
     "silverstripe",
-    "color-picker",
-    "verte"
+    "color-picker"
   ],
   "type": "silverstripe-vendormodule",
   "license": "MIT",
@@ -24,7 +23,8 @@
   "extra": {
     "installer-name": "silverstripe-color-picker",
     "expose": [
-      "client"
+      "client",
+      "dist"
     ]
   },
   "minimum-stability": "dev",

@@ -1,5 +1,5 @@
-<div class="level51-color-picker-field"
+<div class="level51-color-picker-field-mount"
      id="$ID"
-     data-payload='$Payload.RAW'>
+     data-payload='$Payload'>
     <color-picker />
 </div>
