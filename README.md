@@ -1,11 +1,9 @@
 # SilverStripe color picker
-Simple RGB color picker module, adding a **Level51\ColorPicker\ColorPickerField** which shows
-a color picker powered by [Verte](https://baianat.github.io/verte/);
-
-The selected value will be stored in a single (varchar) database field in JSON format.
+Simple HEX color picker module, adding a **Level51\ColorPicker\ColorPickerField** which shows
+a color picker powered by [vue3-color-picker](https://github.com/cyhnkckali/vue3-color-picker);
 
 ## Requirements
-- SilverStripe ^4
+- SilverStripe ^6
 
 ## Maintainer
 - Level51 <hallo@lvl51.de>
